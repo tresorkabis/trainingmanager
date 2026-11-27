@@ -138,14 +138,21 @@ class FilierePrintView(FiliereDetailView):
 class FiliereCatalogueView(FiliereListView):
     """Dépliants imprimables pour toutes les filières accessibles."""
     template_name = "training/filieres_catalogue.html"
-    paginate_by = None
+    paginate_by = 10
 
     def get_queryset(self):
-        return super().get_queryset().select_related("service").prefetch_related("formations")
+        queryset = super().get_queryset().select_related("service").prefetch_related("formations")
+        # Filtrer par statut actif si demandé
+        active = self.request.GET.get("active")
+        if active is not None:
+            queryset = queryset.filter(active=active.lower() == "true")
+        return queryset
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["generated_at"] = timezone.localtime()
+        # Ajouter des filtres dans le contexte
+        context["active_filter"] = self.request.GET.get("active", "")
         return context
 
 

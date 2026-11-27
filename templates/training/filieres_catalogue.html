@@ -13,46 +13,103 @@
         .toolbar a,.toolbar button { display:inline-block; border:0; border-radius:6px; padding:10px 16px; background:var(--brand); color:white; font:inherit; text-decoration:none; cursor:pointer; }
         .toolbar a { background:#64748b; }
         .toolbar .count { margin-right:auto; color:var(--muted); }
-        .brochure { width:min(1180px, calc(100% - 36px)); min-height:780px; margin:18px auto 28px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); box-shadow:0 8px 28px #202b4618; break-after:page; page-break-after:always; }
+        .brochure { width:min(1180px, calc(100% - 36px)); min-height:0; margin:18px auto 28px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); box-shadow:0 8px 28px #202b4618; break-after:page; page-break-after:always; }
         .brochure:last-of-type { break-after:auto; page-break-after:auto; }
-        .panel { position:relative; padding:34px 28px; min-width:0; }
+        .panel { position:relative; padding:28px 24px; min-width:0; }
         .panel + .panel { border-left:1px dashed #aab4cb; }
-        .cover { display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; color:#fff; background:linear-gradient(150deg,var(--brand),var(--deep)); }
+        .cover { display:flex; flex-direction:column; justify-content:space-between; gap:28px; color:#fff; background:linear-gradient(150deg,var(--brand),var(--deep)); }
         .cover:after { content:""; position:absolute; width:250px; height:250px; border:1px solid #ffffff30; border-radius:50%; right:-100px; bottom:-85px; box-shadow:0 0 0 25px #ffffff0c,0 0 0 55px #ffffff0a; }
         .brand { font-size:11px; letter-spacing:.14em; font-weight:700; text-transform:uppercase; opacity:.8; }
         .ref { font-size:11px; opacity:.75; }
-        .cover h1 { position:relative; z-index:1; margin:18px 0; font-size:31px; line-height:1.12; overflow-wrap:anywhere; }
+        .cover h1 { position:relative; z-index:1; margin:14px 0; font-size:29px; line-height:1.12; overflow-wrap:anywhere; }
         .type { display:inline-block; align-self:flex-start; padding:6px 10px; border:1px solid #ffffff70; border-radius:30px; font-size:11px; text-transform:uppercase; letter-spacing:.07em; }
-        .cover .pathway { position:relative; z-index:1; padding-top:16px; border-top:1px solid #ffffff50; }
+        .cover .pathway { position:relative; z-index:1; padding-top:12px; border-top:1px solid #ffffff50; }
         h2 { margin:0 0 16px; color:var(--brand); font-size:18px; }
         .intro { color:#44506a; font-size:13px; }
         .formation-list { margin:0; padding:0; list-style:none; }
-        .formation-list li { padding:12px 0; border-top:1px solid var(--line); break-inside:avoid; }
+        .formation-list li { padding:9px 0; border-top:1px solid var(--line); break-inside:avoid; }
         .formation-title { font-weight:700; }
         .formation-meta { color:var(--muted); font-size:11px; }
         .facts { margin:0; }
-        .fact { padding:10px 0; border-bottom:1px solid var(--line); }
+        .fact { padding:8px 0; border-bottom:1px solid var(--line); }
         .fact dt { color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
         .fact dd { margin:3px 0 0; font-weight:700; }
+        .status-badge { display:inline-block; padding:3px 8px; border-radius:10px; font-size:11px; font-weight:700; text-transform:uppercase; }
+        .status-active { background:#d1e7dd; color:#0f5132; }
+        .status-inactive { background:#f8d7da; color:#842029; }
+        /* Barre de filtres - alignement soigné */
+        .filter-bar { background:white; padding:8px 12px; margin:10px auto; max-width:1200px; border-radius:6px; box-shadow:0 1px 4px #202b460a; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+        .filter-bar label { color:var(--muted); font-size:11px; text-transform:uppercase; margin-right:8px; }
+        .filter-bar select, .filter-bar input { padding:6px 8px; border:1px solid #d1d5db; border-radius:4px; font-size:12px; min-height:30px; }
+        .filter-bar .apply-btn { background:var(--brand); color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:12px; min-height:30px; display:flex; align-items:center; justify-content:center; }
+        .filter-bar .apply-btn:hover { background:#3b4a8e; }
         .empty { max-width:900px; margin:30px auto; padding:28px; background:white; color:var(--muted); text-align:center; }
-        .state { display:inline-block; padding:6px 10px; border-radius:30px; background:var(--pale); color:var(--brand); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
-        @media(max-width:760px) { .brochure{width:100%;margin:0 0 18px;grid-template-columns:1fr;min-height:0}.panel{padding:24px}.panel+.panel{border-left:0;border-top:1px dashed #aab4cb}.toolbar{padding:0 12px;flex-wrap:wrap}.cover{min-height:350px} }
+        @media(max-width:760px) { .brochure{width:100%;margin:0 0 18px;grid-template-columns:1fr;min-height:0}.panel{padding:22px}.panel+.panel{border-left:0;border-top:1px dashed #aab4cb}.toolbar{padding:0 12px;flex-wrap:wrap}.cover{min-height:280px} }
         @media print {
-            @page { size:A4 landscape; margin:0; }
+            @page { size:A4 landscape; margin:10mm; }
             body { background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
             .no-print { display:none!important; }
-            .brochure { width:297mm; height:210mm; min-height:0; margin:0; box-shadow:none; grid-template-columns:repeat(3,99mm); }
-            .panel { padding:15mm 11mm 12mm; }
-            .cover h1 { font-size:27px; }
+            .brochure { width:277mm; height:auto; margin:0; box-shadow:none; grid-template-columns:repeat(3,minmax(0,1fr)); }
+            .brochure:last-of-type { break-after:auto; page-break-after:auto; }
+            .panel { padding:12mm 9mm; min-width:0; overflow-wrap:anywhere; }
+            .cover h1 { font-size:25px; overflow-wrap:anywhere; }
+            .brand, .ref, .formation-title, .formation-meta, .fact dd { overflow-wrap:anywhere; word-break:normal; }
             .formation-list li { padding:8px 0; }
+            .fact { padding:8px 0; }
+            /* Cover/background pleine page */
+            .brochure .cover { 
+                background:linear-gradient(150deg,var(--brand),var(--deep)); 
+                color:#fff; 
+                 
+                position:relative; 
+            }
+            .brochure .cover:after {
+                display:none !important;
+            }
+            .brochure .cover .brand { 
+                display:block; 
+                margin-bottom:10px; 
+            }
+            .brochure .cover h1 { 
+                font-size:28px; 
+                margin:20px 0; 
+            }
+            /* Masquer tout ce qui pourrait contenir l'URL */
+            .toolbar, .filter-bar, .btn-light-secondary {
+                display:none!important;
+            }
+            /* Footer vierge en impression */
+            @bottom-center {
+                content: ""; 
+            }
         }
     </style>
 </head>
 <body>
 <div class="toolbar no-print">
     <a href="{% url 'filieres' %}">← Retour aux filières</a>
-    <span class="count">{{ object_list|length|intcomma }} dépliant(s) · périmètre accessible</span>
-    <button type="button" onclick="window.print()">Imprimer le catalogue</button>
+    <span class="count">{{ object_list|length|intcomma }} dépliant(s) · filières accessibles</span>
+    <button type="button" onclick="window.print()">Imprimer les dépliants</button>
+</div>
+
+<!-- Barre de filtres -->
+<div class="filter-bar no-print">
+    <label>Filtrer par statut :</label>
+    <select id="activeFilter" onchange="applyFilter()">
+        <option value="">Tous</option>
+        <option value="true" {% if active_filter == 'true' %}selected{% endif %}>Actives</option>
+        <option value="false" {% if active_filter == 'false' %}selected{% endif %}>Inactives</option>
+    </select>
+    <button class="apply-btn" onclick="applyFilter()">Appliquer</button>
+</div>
+
+<script>
+function applyFilter() {
+    const select = document.getElementById('activeFilter');
+    const value = select.value;
+    window.location.href = '?active=' + value;
+}
+</script>
 </div>
 
 {% for filiere in object_list %}
@@ -63,14 +120,14 @@
             <div class="ref">Référence FIL-{{ filiere.pk }}</div>
         </div>
         <div>
-            <span class="type">{% if filiere.active %}Filière active{% else %}Filière inactive{% endif %}</span>
+            <span class="type">Filière de formation</span>
             <h1>{{ filiere.nom }}</h1>
             <div class="pathway">
                 <strong>{{ filiere.service.nom|default:"Service non renseigné" }}</strong><br>
                 <span>{{ filiere.formations.count }} formation(s) rattachée(s)</span>
             </div>
         </div>
-        <div class="ref">Fiche générée le {{ generated_at|date:"d/m/Y" }}</div>
+        <div class="ref">{{ institution_acronym }} · Réf. FIL-{{ filiere.pk }}</div>
     </section>
 
     <section class="panel">
@@ -94,10 +151,13 @@
             <div class="fact"><dt>Filière</dt><dd>{{ filiere.nom }}</dd></div>
             <div class="fact"><dt>Service de rattachement</dt><dd>{{ filiere.service.nom|default:"Non renseigné" }}</dd></div>
             <div class="fact"><dt>Nombre de formations</dt><dd>{{ filiere.formations.count }}</dd></div>
-            <div class="fact"><dt>Statut</dt><dd>{% if filiere.active %}Active{% else %}Inactive{% endif %}</dd></div>
-            <div class="fact"><dt>Enregistrée le</dt><dd>{{ filiere.created_at|date:"d/m/Y" }}</dd></div>
         </dl>
-        <p class="intro" style="margin-top:20px">{{ institution_name }} · {{ institution_acronym }}</p>
+        <p class="intro no-print" style="margin-top:20px">{{ institution_name }} · {{ institution_acronym }}</p>
+    {% if filiere.active %}
+        <span class="status-badge status-active">Active</span>
+    {% else %}
+        <span class="status-badge status-inactive">Inactive</span>
+    {% endif %}
     </section>
 </article>
 {% empty %}
