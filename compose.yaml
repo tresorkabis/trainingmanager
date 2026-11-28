@@ -40,7 +40,7 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4:9
-    profiles: ["admin"]
+    
     restart: unless-stopped
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?Set PGADMIN_DEFAULT_EMAIL in .env}
